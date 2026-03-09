@@ -1,0 +1,53 @@
+mat-toolbar {
+  margin-bottom: 20px;
+  background-color: var(--mat-sys-primary-container);
+}
+
+mat-toolbar > span {
+  margin-left: 10px;
+}
+
+.content-wrapper {
+  max-width: 1400px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.container-wrapper {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+}
+
+.container {
+  width: 400px;
+  margin-bottom: 20px;
+}
+
+.list {
+  border: solid 1px #ccc;
+  min-height: 300px;
+  border-radius: 4px;
+  padding: 20px 10px;
+}
+
+app-task {
+  &:not(:last-child) {
+    margin-bottom: 20px;
+  }
+}
+
+.empty-label {
+  font-size: 2em;
+  padding-top: 10px;
+  text-align: center;
+  opacity: 0.2;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0;
+}

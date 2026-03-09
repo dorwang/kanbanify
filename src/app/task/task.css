@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.item {
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
