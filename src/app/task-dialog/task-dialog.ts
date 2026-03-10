@@ -27,8 +27,9 @@ export class TaskDialog {
   }
 
   cancel(): void {
-    this.data.task.title = this.backupTask.title;
-    this.data.task.description = this.backupTask.description;
+    // this.data.task.title = this.backupTask.title;
+    // this.data.task.description = this.backupTask.description;
+    console.log('Canceling task creation. Reverting to backup:', this.data.task);
     this.dialogRef.close();
   }
 }
@@ -36,9 +37,4 @@ export class TaskDialog {
 export interface TaskDialogData {
   task: Partial<Task>;
   enableDelete: boolean;
-}
-
-export interface TaskDialogResult {
-  task: Task;
-  delete?: boolean;
 }

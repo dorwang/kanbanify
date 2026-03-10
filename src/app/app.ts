@@ -1,15 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ChangeDetectorRef } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { Task, TaskComponent } from './task/task';
 import { CdkDragDrop, transferArrayItem, DragDropModule } from '@angular/cdk/drag-drop';
 import { TaskDialog } from './task-dialog/task-dialog';
-import { TaskDialogResult } from './task-dialog/task-dialog';
 
 @Component({
   selector: 'app-root',
@@ -21,6 +20,7 @@ import { TaskDialogResult } from './task-dialog/task-dialog';
     MatButtonModule,
     MatInputModule,
     TaskComponent,
+    MatDialogModule,
     DragDropModule,
   ],
   templateUrl: './app.html',
@@ -44,7 +44,10 @@ export class App {
   inProgress: Task[] = [];
   done: Task[] = [];
 
-  constructor(public dialog: MatDialog) {}
+  constructor(
+    private dialog: MatDialog,
+    private cdr: ChangeDetectorRef,
+  ) {}
   newTask(): void {
     const dialogRef = this.dialog.open(TaskDialog, {
       width: '270px',
@@ -54,14 +57,20 @@ export class App {
     });
 
     dialogRef.afterClosed().subscribe((result: TaskDialogResult | undefined) => {
-      if (!result) {
+      console.log('Dialog closed with result:', result);
+      if (!result || !result.task.title?.trim()) {
+        console.warn('Task title is required. Task not created.');
         return;
       }
+      result.task.id = crypto.randomUUID();
       this.todo.push(result.task);
+      this.cdr.detectChanges();
     });
   }
 
-  editTask(list: string, task: Task): void {}
+  editTask(list: string, task: Task): void {
+    console.log('Editing task', task);
+  }
 
   drop(event: CdkDragDrop<Task[]>): void {
     if (event.previousContainer === event.container) {
@@ -77,4 +86,9 @@ export class App {
       event.currentIndex,
     );
   }
+}
+
+export interface TaskDialogResult {
+  task: Task;
+  delete?: boolean;
 }
