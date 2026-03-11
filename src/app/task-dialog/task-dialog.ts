@@ -9,10 +9,18 @@ import {
   MatDialogActions,
   MatDialogModule,
 } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-task-dialog',
-  imports: [MatFormFieldModule, MatInputModule, FormsModule, MatDialogActions, MatDialogModule],
+  imports: [
+    MatFormFieldModule,
+    MatInputModule,
+    FormsModule,
+    MatDialogActions,
+    MatDialogModule,
+    MatIconModule,
+  ],
   templateUrl: './task-dialog.html',
   styleUrl: './task-dialog.scss',
 })
@@ -27,8 +35,8 @@ export class TaskDialog {
   }
 
   cancel(): void {
-    // this.data.task.title = this.backupTask.title;
-    // this.data.task.description = this.backupTask.description;
+    this.data.task.title = this.backupTask.title;
+    this.data.task.description = this.backupTask.description;
     console.log('Canceling task creation. Reverting to backup:', this.data.task);
     this.dialogRef.close();
   }

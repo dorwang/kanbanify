@@ -68,8 +68,29 @@ export class App {
     });
   }
 
-  editTask(list: string, task: Task): void {
+  editTask(list: 'done' | 'todo' | 'inProgress', task: Task): void {
     console.log('Editing task', task);
+    const dialogRef = this.dialog.open(TaskDialog, {
+      width: '270px',
+      data: {
+        task: { ...task },
+        enableDelete: true,
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((result: TaskDialogResult | undefined) => {
+      if (!result) {
+        return;
+      }
+      const dataList = this[list];
+      const taskIndex = dataList.indexOf(task);
+      if (result.delete) {
+        dataList.splice(taskIndex, 1);
+      } else {
+        dataList[taskIndex] = result.task;
+      }
+      this.cdr.detectChanges();
+    });
   }
 
   drop(event: CdkDragDrop<Task[]>): void {

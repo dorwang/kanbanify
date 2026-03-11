@@ -1,77 +1,77 @@
-<main class="main">
-  <mat-toolbar color="tertiary">
-    <mat-icon>local_fire_department</mat-icon>
-    <span>Kanban Fire</span>
-  </mat-toolbar>
+<router-outlet>
+  <main class="main">
+    <mat-toolbar color="tertiary">
+      <mat-icon>local_fire_department</mat-icon>
+      <span>Kanban Fire</span>
+    </mat-toolbar>
 
-  <div class="content-wrapper">
-    <button (click)="newTask()" mat-button><mat-icon>add</mat-icon> Add Task</button>
+    <div class="content-wrapper">
+      <button (click)="newTask()" mat-button><mat-icon>add</mat-icon> Add Task</button>
 
-    <div class="container-wrapper">
-      <div class="container">
-        <h2>Backlog</h2>
+      <div class="container-wrapper">
+        <div class="container">
+          <h2>Backlog</h2>
 
-        <mat-card
-          cdkDropList
-          id="todo"
-          #todoList="cdkDropList"
-          [cdkDropListData]="todo"
-          [cdkDropListConnectedTo]="[doneList, inProgressList]"
-          (cdkDropListDropped)="drop($event)"
-          class="list"
-        >
-          @if (todo.length === 0) {
-            <p class="empty-label">Empty list</p>
-          }
-          @for (task of todo; track task.id) {
-            <app-task (edit)="editTask('todo', $event)" cdkDrag [task]="task"></app-task>
-          }
-        </mat-card>
-      </div>
+          <mat-card
+            cdkDropList
+            id="todo"
+            #todoList="cdkDropList"
+            [cdkDropListData]="todo"
+            [cdkDropListConnectedTo]="[doneList, inProgressList]"
+            (cdkDropListDropped)="drop($event)"
+            class="list"
+          >
+            @if (todo.length === 0) {
+              <p class="empty-label">Empty list</p>
+            }
+            @for (task of todo; track task.id) {
+              <app-task (edit)="editTask('todo', $event)" cdkDrag [task]="task"></app-task>
+            }
+          </mat-card>
+        </div>
 
-      <div class="container">
-        <h2>In progress</h2>
+        <div class="container">
+          <h2>In progress</h2>
 
-        <mat-card
-          cdkDropList
-          id="inProgress"
-          #inProgressList="cdkDropList"
-          [cdkDropListData]="inProgress"
-          [cdkDropListConnectedTo]="[todoList, doneList]"
-          (cdkDropListDropped)="drop($event)"
-          class="list"
-        >
-          @if (inProgress.length === 0) {
-            <p class="empty-label">Empty list</p>
-          }
-          @for (task of inProgress; track task.id) {
-            <app-task (edit)="editTask('inProgress', $event)" cdkDrag [task]="task"></app-task>
-          }
-        </mat-card>
-      </div>
+          <mat-card
+            cdkDropList
+            id="inProgress"
+            #inProgressList="cdkDropList"
+            [cdkDropListData]="inProgress"
+            [cdkDropListConnectedTo]="[todoList, doneList]"
+            (cdkDropListDropped)="drop($event)"
+            class="list"
+          >
+            @if (inProgress.length === 0) {
+              <p class="empty-label">Empty list</p>
+            }
+            @for (task of inProgress; track task.id) {
+              <app-task (edit)="editTask('inProgress', $event)" cdkDrag [task]="task"></app-task>
+            }
+          </mat-card>
+        </div>
 
-      <div class="container">
-        <h2>Done</h2>
+        <div class="container">
+          <h2>Done</h2>
 
-        <mat-card
-          cdkDropList
-          id="done"
-          #doneList="cdkDropList"
-          [cdkDropListData]="done"
-          [cdkDropListConnectedTo]="[todoList, inProgressList]"
-          (cdkDropListDropped)="drop($event)"
-          class="list"
-        >
-          @if (done.length === 0) {
-            <p class="empty-label">Empty list</p>
-          }
-          @for (task of done; track task.id) {
-            <app-task (edit)="editTask('done', $event)" cdkDrag [task]="task"></app-task>
-          }
-        </mat-card>
+          <mat-card
+            cdkDropList
+            id="done"
+            #doneList="cdkDropList"
+            [cdkDropListData]="done"
+            [cdkDropListConnectedTo]="[todoList, inProgressList]"
+            (cdkDropListDropped)="drop($event)"
+            class="list"
+          >
+            @if (done.length === 0) {
+              <p class="empty-label">Empty list</p>
+            }
+            @for (task of done; track task.id) {
+              <app-task (edit)="editTask('done', $event)" cdkDrag [task]="task"></app-task>
+            }
+          </mat-card>
+        </div>
       </div>
     </div>
-  </div>
-</main>
-
-<router-outlet />
+  </main>
+</router-outlet>
